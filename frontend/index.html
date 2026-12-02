@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NearChat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login">
+  <form id="loginForm">
+    <div class="logo">💬</div>
+    <h1>NearChat</h1>
+    <p>একই রাউটারের ডিভাইসগুলোর মধ্যে মেসেজ ও ফাইল শেয়ার করুন</p>
+    <input id="nameInput" maxlength="24" placeholder="আপনার নাম লিখুন" required autofocus>
+    <input id="roomInput" maxlength="20" placeholder="রুম কোড (ঐচ্ছিক)">
+    <small>আলাদা নেটওয়ার্কের ডিভাইসের সাথে কথা বলতে দুজনেই একই রুম কোড দিন</small>
+    <button id="joinBtn">প্রবেশ করুন</button>
+    <div id="loginMsg"></div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <aside class="side">
+    <header>
+      <div class="av" id="meAv"></div>
+      <div class="grow"><b id="meName"></b><small id="roomLabel"></small></div>
+      <button id="logout" title="বের হন">⏻</button>
+    </header>
+    <div class="list-title">কাছের ডিভাইস</div>
+    <div id="devs"></div>
+  </aside>
+  <main class="chat">
+    <div id="empty"><div class="logo">💬</div><h2>একটি ডিভাইস বেছে নিন</h2><p>বাম দিক থেকে ডিভাইস সিলেক্ট করে মেসেজ ও ফাইল পাঠান</p></div>
+    <section id="room" class="hidden">
+      <header>
+        <button id="back">←</button>
+        <div class="av" id="peerAv"></div>
+        <div class="grow"><b id="peerName"></b><small id="peerStatus"></small></div>
+      </header>
+      <div id="msgs"></div>
+      <footer>
+        <button id="attach" title="ফাইল পাঠান">📎</button>
+        <input type="file" id="fileInput" multiple hidden>
+        <textarea id="text" rows="1" placeholder="মেসেজ লিখুন"></textarea>
+        <button id="send" title="পাঠান">➤</button>
+      </footer>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
